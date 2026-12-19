@@ -59,8 +59,11 @@ h1 span { color: #e4303f; }
 .quote { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
 .card.form-card { background: #fff; border-color: #fff; padding: 12px 6px 4px; }
 .hcp { display: block; width: 100%; height: 540px; background: #fff; }
-.side { display: grid; gap: 14px; }
-.side .card + .card { padding: 18px 24px; }
+.hero-in { grid-template-areas: "text form" "extra form"; grid-template-rows: auto auto; align-items: start; row-gap: 26px; }
+.hero-text { grid-area: text; align-self: end; }
+.form-card { grid-area: form; align-self: center; }
+.card.extra { grid-area: extra; align-self: start; max-width: 520px; padding: 18px 24px; }
+.card.extra .cost, .card.extra .after { text-align: left; }
 .towns { margin-top: 14px; font-size: 15.5px; color: #dcdbd6; max-width: 34em; }
 .towns b { color: #fff; }
 .strip { display: none; }
@@ -146,6 +149,8 @@ details p { padding: 0 40px 20px 0; color: #cfcec9; }
   .hero-photo { position: relative; inset: auto; height: 66vw; max-height: 340px; }
   .hero-photo img { object-position: 50% 50%; filter: saturate(.85) brightness(.9); }
   .hero-text { text-align: center; }
+  .card.extra { max-width: none; margin-top: -8px; }
+  .card.extra .cost, .card.extra .after { text-align: center; }
   .hero-text .lead, .hero-text .towns { margin-left: auto; margin-right: auto; }
   .hero-text .trust { display: none; }
   .strip { position: relative; z-index: 21; display: flex; justify-content: center; align-items: center; gap: 8px 18px; flex-wrap: wrap; background: var(--deep); padding: 7px 12px; font-size: 13px; font-weight: 600; }
@@ -153,7 +158,7 @@ details p { padding: 0 40px 20px 0; color: #cfcec9; }
   .strip span + span::before { content: ""; display: inline-block; width: 10px; height: 2px; background: var(--red); transform: skewX(-20deg); margin-right: 18px; vertical-align: middle; }
   .strip.low { background: none; margin-top: 22px; font-size: 14px; }
   .hero-photo::after { background: linear-gradient(0deg, var(--grey) 0%, transparent 22%); }
-  .hero-in { grid-template-columns: 1fr; gap: 22px; padding-top: 6px; padding-bottom: 44px; }
+  .hero-in { grid-template-areas: "text" "form" "extra"; grid-template-columns: 1fr; gap: 22px; padding-top: 6px; padding-bottom: 44px; }
   .eyebrow { margin-bottom: 10px; }
   .lead { margin-top: 12px; }
   .trust { margin-top: 16px; gap: 6px 18px; font-size: 14px; }
