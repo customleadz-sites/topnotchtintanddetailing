@@ -41,15 +41,10 @@
     </div>
 
     <div class="side">
-    <div class="card" id="quote">
-      <h2>Request an appointment</h2>
-      <!-- FORM STAND-IN: replaced by the Housecall Pro mini form embed before launch. This form does NOT send anything. -->
-      <form id="lead" action="thank-you" method="get" novalidate>
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-        <label>What do you drive?<input name="vehicle" placeholder="Year, make and model"></label>
-        <button class="btn" type="submit">Request an Appointment</button>
-      </form>
+    <div class="card form-card" id="quote">
+      <!-- Housecall Pro lead form (Kennedy's embed code, 2026-12-19). Sends leads straight into Brandon's Housecall Pro. -->
+      <script async src="https://online-booking.housecallpro.com/script.js?token=3509b06dc12b4ca0a99ad9a2e4148e9b&orgName=Top-Notch-Tint--Detailing"></script>
+      <iframe class="hcp" style="border: none;" id="hcp-lead-iframe" title="Request an appointment" src="https://book.housecallpro.com/lead-form/Top-Notch-Tint--Detailing/3509b06dc12b4ca0a99ad9a2e4148e9b"></iframe>
     </div>
     <div class="card">
       <p class="cost"><a href="#prices">Prices below ↓</a></p>
@@ -165,14 +160,6 @@
   // phone bar shows only after the top section is scrolled past
   var bar = document.getElementById('bar');
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { bar.classList.toggle('on', !e[0].isIntersecting); }).observe(document.querySelector('.hero'));
-  // stand-in form: check the two needed boxes, then go to the thank-you page. Nothing is sent.
-  var f = document.getElementById('lead');
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var ok = true;
-    ['name', 'phone'].forEach(function (n) { var i = f.elements[n]; var bad = !i.value.trim(); i.classList.toggle('bad', bad); if (bad) ok = false; });
-    if (ok) location.href = 'thank-you';
-  });
 })();
 </script>
 </body>
