@@ -1,0 +1,1 @@
+{"cleanUrls": true, "redirects": [{"source": "/", "destination": "/mobile-detailing", "permanent": false}], "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}]}
